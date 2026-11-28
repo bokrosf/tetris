@@ -106,9 +106,17 @@ namespace
         }
     }
 
-    void handle_input()
+    void handle_navigation_input()
     {
-        for (const auto &action : {"menu_down", "menu_up", "ok", "cancel"})
+        if (input::active("cancel"))
+        {
+            save_settings();
+            navigation::pop();
+
+            return;
+        }
+
+        for (const auto &action : {"menu_down", "menu_up", "ok"})
         {
             if (input::finished(action))
             {
@@ -116,13 +124,12 @@ namespace
             }
         }
 
-        if (input::active("cancel"))
+        if (!state.input_enabled)
         {
-            navigation::pop();
             return;
         }
 
-        if (input::active("menu_down") && state.input_enabled)
+        if (input::active("menu_down"))
         {
             state.input_enabled = false;
             update_color(view.options[state.selected], view.label_template.color);
@@ -131,7 +138,7 @@ namespace
             update_color(view.options[state.selected], view.selected_color);
         }
 
-        if (input::active("menu_up") && state.input_enabled)
+        if (input::active("menu_up"))
         {
             state.input_enabled = false;
             update_color(view.options[state.selected], view.label_template.color);
@@ -145,7 +152,7 @@ namespace
             update_color(view.options[state.selected], view.selected_color);
         }
 
-        if (input::active("ok") && state.input_enabled)
+        if (input::active("ok"))
         {
             state.input_enabled = false;
 
@@ -153,6 +160,20 @@ namespace
             {
                 *view.options[state.selected].toggle->checked = !*view.options[state.selected].toggle->checked;
             }
+        }
+    }
+
+    void handle_input()
+    {
+        switch (state.mode)
+        {
+            case input_mode::navigation:
+                handle_navigation_input();
+                break;
+            case input_mode::input_recording:
+                break;
+            default:
+                break;
         }
     }
 
