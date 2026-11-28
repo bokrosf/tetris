@@ -12,7 +12,7 @@
         },
         "position": {
             "x": 385,
-            "y": 200
+            "y": 100
         }
     },
     "graphics": {
@@ -28,7 +28,7 @@
         },
         "position": {
             "x": 50,
-            "y": 350
+            "y": 250
         }
     },
     "controls": {
@@ -44,14 +44,14 @@
         },
         "position": {
             "x": 50,
-            "y": 650
+            "y": 580
         }
     },
     "label_template": {
         "visible": true,
         "text": "",
         "font": 1,
-        "font_size": 5.0,
+        "font_size": 3.0,
         "color": {
             "r": 1.0,
             "g": 1.0,
@@ -59,22 +59,40 @@
             "a": 1.0
         },
         "position": {
-            "x": 200.0,
-            "y": 0
+            "x": 125.0,
+            "y": 425
         }
     },
     "checkbox_template": {
-        "color": {
-            "r": 1.0,
-            "g": 1.0,
-            "b": 1.0,
-            "a": 1.0
-        },
         "position": {
             "x": 600,
             "y": 425
         },
         "width": 50
+    },
+    "key_binding_template": {
+        "area": {
+            "x": 600,
+            "y": 425,
+            "w": 400,
+            "h": 50
+        },
+        "label_template":{
+            "visible": true,
+            "text": "",
+            "font": 1,
+            "font_size": 2.0,
+            "color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "position": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        }
     },
     "spacing": 75,
     "selected_color": {

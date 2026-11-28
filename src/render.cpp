@@ -274,22 +274,58 @@ namespace render
         SDL_RenderFillRect(renderer, &area);
 
         draw_color(original);
-        float border_width = scalar * checkbox.width * 0.125F;
-        area.x += scalar * border_width;
-        area.y += scalar * border_width;
-        area.w -= scalar * 2 * border_width;
-        area.h -= scalar * 2 * border_width;
+        float border = scalar * checkbox.width * 0.125F;
+        area.x += border;
+        area.y += border;
+        area.w -= 2 * border;
+        area.h -= 2 * border;
         SDL_RenderFillRect(renderer, &area);
 
         if (*checkbox.checked)
         {
             draw_color(checkbox.color);
-            area.x += scalar * border_width;
-            area.y += scalar * border_width;
-            area.w -= scalar * 2 * border_width;
-            area.h -= scalar * 2 * border_width;
+            area.x += border;
+            area.y += border;
+            area.w -= 2 * border;
+            area.h -= 2 * border;
             SDL_RenderFillRect(renderer, &area);
         }
+
+        draw_color(original);
+    }
+
+    void draw(const ui::key_binding binding)
+    {
+        SDL_FColor original = draw_color();
+        draw_color(binding.color);
+
+        SDL_FRect area
+        {
+            .x = scalar * binding.area.x,
+            .y = scalar * binding.area.y,
+            .w = scalar * binding.area.w,
+            .h = scalar * binding.area.h,
+        };
+
+        SDL_RenderFillRect(renderer, &area);
+
+        draw_color(original);
+        float border = scalar * binding.area.h * 0.125F;
+        area.x += border;
+        area.y += border;
+        area.w = (scalar * binding.area.w * 0.5F) - (1.5F * border);
+        area.h -= 2.0F * border;
+        SDL_RenderFillRect(renderer, &area);
+        ui::label label = binding.label_template;
+        label.position = {.x = area.x + border, .y = area.y};
+        label.text = binding.keyboard;
+        draw(label);
+
+        area.x += area.w + border;
+        SDL_RenderFillRect(renderer, &area);
+        label.position = {.x = area.x + border, .y = area.y};
+        label.text = binding.gamepad;
+        draw(label);
 
         draw_color(original);
     }

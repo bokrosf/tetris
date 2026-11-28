@@ -65,13 +65,16 @@ namespace ui
 
     struct key_binding
     {
-        SDL_FPoint position;
+        SDL_FRect area;
+        SDL_FColor color;
         std::string keyboard;
         std::string gamepad;
+        label label_template;
     };
 
     struct setting_option
     {
+        label name;
         ui::checkbox *toggle;
         ui::key_binding *binding;
     };
@@ -113,6 +116,7 @@ namespace ui
         label controls;
         label label_template;
         checkbox checkbox_template;
+        key_binding key_binding_template;
         int spacing;
         SDL_FColor selected_color;
         std::vector<setting_option> options;
@@ -146,7 +150,6 @@ namespace ui
 
     NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(
         checkbox, \
-        color, \
         position, \
         width)
 
@@ -175,6 +178,11 @@ namespace ui
         item_list, \
         item_template, \
         spacing)
+
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(
+        key_binding, \
+        area, \
+        label_template)
 
     NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(
         menu_layout, \
@@ -210,6 +218,7 @@ namespace ui
         controls, \
         label_template, \
         checkbox_template, \
+        key_binding_template, \
         spacing, \
         selected_color)
 }
