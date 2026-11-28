@@ -144,6 +144,16 @@ namespace
 
             update_color(view.options[state.selected], view.selected_color);
         }
+
+        if (input::active("ok") && state.input_enabled)
+        {
+            state.input_enabled = false;
+
+            if (view.options[state.selected].toggle)
+            {
+                *view.options[state.selected].toggle->checked = !*view.options[state.selected].toggle->checked;
+            }
+        }
     }
 
     void render_view()
