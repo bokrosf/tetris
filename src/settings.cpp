@@ -37,6 +37,20 @@ namespace storage
 
 namespace
 {
+    enum class input_mode
+    {
+        navigation,
+        input_recording,
+    };
+
+    struct input_state
+    {
+        input_mode mode;
+        bool input_enabled;
+        int selected;
+    };
+
+    input_state state;
     ui::settings_layout view;
 
     ui::setting_option create_checkbox_option(const std::string &name, bool *tracked)
@@ -74,6 +88,86 @@ namespace
         option.binding->gamepad = SDL_GetGamepadStringForButton(binding.gamepad);
 
         return option;
+    }
+
+    void update_color(ui::setting_option &option, SDL_FColor color)
+    {
+        option.name.color = color;
+
+        if (option.toggle)
+        {
+            option.toggle->color = color;
+        }
+
+        if (option.binding)
+        {
+            option.binding->color = color;
+            option.binding->label_template.color = color;
+        }
+    }
+
+    void handle_input()
+    {
+        for (const auto &action : {"menu_down", "menu_up", "ok", "cancel"})
+        {
+            if (input::finished(action))
+            {
+                state.input_enabled = true;
+            }
+        }
+
+        if (input::active("cancel"))
+        {
+            navigation::pop();
+            return;
+        }
+
+        if (input::active("menu_down") && state.input_enabled)
+        {
+            state.input_enabled = false;
+            update_color(view.options[state.selected], view.label_template.color);
+            ++state.selected;
+            state.selected %= view.options.size();
+            update_color(view.options[state.selected], view.selected_color);
+        }
+
+        if (input::active("menu_up") && state.input_enabled)
+        {
+            state.input_enabled = false;
+            update_color(view.options[state.selected], view.label_template.color);
+            --state.selected;
+
+            if (state.selected < 0)
+            {
+                state.selected = view.options.size() + state.selected;
+            }
+
+            update_color(view.options[state.selected], view.selected_color);
+        }
+    }
+
+    void render_view()
+    {
+        render::begin_frame();
+        render::draw(view.title);
+        render::draw(view.graphics);
+        render::draw(view.controls);
+
+        for (const auto &item : view.options)
+        {
+            render::draw(item.name);
+
+            if (item.toggle)
+            {
+                render::draw(*item.toggle);
+            }
+            else if (item.binding)
+            {
+                render::draw(*item.binding);
+            }
+        }
+
+        render::end_frame();
     }
 }
 
@@ -117,6 +211,14 @@ void save_settings()
 void init_settings()
 {
     load_settings(config.settings_path);
+
+    state =
+    {
+        .mode = input_mode::navigation,
+        .input_enabled = true,
+        .selected = 0,
+    };
+
     view = ui::load_view<ui::settings_layout>("settings.json");
 
     view.options.push_back(create_checkbox_option("FULLSCREEN", &settings.graphics.fullscreen));
@@ -141,35 +243,14 @@ void init_settings()
         view.options[i].name.position.y = view.controls.position.y + (i - 2) * view.spacing;
         view.options[i].binding->area.y = view.controls.position.y + (i - 2) * view.spacing;
     }
+
+    update_color(view.options[state.selected], view.selected_color);
 }
 
 void run_settings()
 {
-    if (input::active("cancel"))
-    {
-        navigation::pop();
-    }
-
-    render::begin_frame();
-    render::draw(view.title);
-    render::draw(view.graphics);
-    render::draw(view.controls);
-
-    for (const auto &item : view.options)
-    {
-        render::draw(item.name);
-
-        if (item.toggle)
-        {
-            render::draw(*item.toggle);
-        }
-        else if (item.binding)
-        {
-            render::draw(*item.binding);
-        }
-    }
-
-    render::end_frame();
+    handle_input();
+    render_view();
 }
 
 void shutdown_settings()
