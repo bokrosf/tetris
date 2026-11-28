@@ -18,7 +18,7 @@ namespace
     void init()
     {
         load_configuration("asset/config.json");
-        init_settings();
+        load_settings(config.settings_path);
         event::init();
         timer::init();
         render::init();

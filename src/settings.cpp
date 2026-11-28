@@ -241,8 +241,6 @@ void save_settings()
 
 void init_settings()
 {
-    load_settings(config.settings_path);
-
     state =
     {
         .mode = input_mode::navigation,
