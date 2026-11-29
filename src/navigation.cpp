@@ -229,9 +229,8 @@ namespace navigation
 
         if (request_count > 0)
         {
-            event::clear();
-            input::skip_tracking();
             input::finish_all_actions();
+            input::skip_tracking();
         }
 
         request_count = 0;
