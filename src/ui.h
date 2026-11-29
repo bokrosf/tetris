@@ -42,6 +42,12 @@ namespace ui
         SDL_FColor color;
     };
 
+    struct modal
+    {
+        label text;
+        colored_area background;
+    };
+
     struct part_grid
     {
         bool visible;
@@ -120,6 +126,7 @@ namespace ui
         int spacing;
         SDL_FColor selected_color;
         std::vector<setting_option> options;
+        modal input_recording_modal;
     };
 
     template<typename T>
@@ -161,6 +168,11 @@ namespace ui
         colored_area, \
         area, \
         color)
+
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(
+        modal, \
+        text, \
+        background)
 
     NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(
         part_grid, \
@@ -220,7 +232,8 @@ namespace ui
         checkbox_template, \
         key_binding_template, \
         spacing, \
-        selected_color)
+        selected_color, \
+        input_recording_modal)
 }
 
 #endif

@@ -62,7 +62,6 @@ namespace
             timer::switch_context(navigation::top().id);
             input::react_to_events();
             navigation::top().run();
-            input::continue_tracking();
             navigation::commit();
             timer::advance();
         }

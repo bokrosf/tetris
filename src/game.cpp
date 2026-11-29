@@ -801,7 +801,7 @@ namespace
         render::draw(view.level_value);
         render::draw(view.lines_description);
         render::draw(view.lines_value);
-        render::draw_quad(view.grid.background.area, view.grid.background.color);
+        render::draw(view.grid.background);
         render::draw(view.game_over);
         render::draw(view.top_score);
 
@@ -845,15 +845,19 @@ namespace
 
         for (int i = 0; i < state.completion.count; ++i)
         {
-            SDL_FRect area
+            ui::colored_area area
             {
-                .x = view.grid.position.x + view.piece.width,
-                .y = view.grid.position.y - (state.completion.rows[i] * view.piece.width),
-                .w = (state.grid.width - 2) * view.piece.width,
-                .h = -view.piece.width,
+                .area =
+                {
+                    .x = view.grid.position.x + view.piece.width,
+                    .y = view.grid.position.y - (state.completion.rows[i] * view.piece.width),
+                    .w = (state.grid.width - 2) * view.piece.width,
+                    .h = -view.piece.width,
+                },
+                .color = complete_line_color
             };
 
-            render::draw_quad(area, complete_line_color);
+            render::draw(area);
         }
 
         render::end_frame();

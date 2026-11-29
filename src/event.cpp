@@ -109,4 +109,40 @@ namespace event
 
         return std::any_of(events.begin(), events.end(), predicate);
     }
+
+    bool read_first_key(SDL_Keycode &keyboard)
+    {
+        bool found = false;
+
+        for (size_t i = 0; i < events.size() && !found; ++i)
+        {
+            const SDL_Event &event = events[i];
+
+            if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat)
+            {
+                keyboard = event.key.key;
+                found = true;
+            }
+        }
+
+        return found;
+    }
+
+    bool read_first_button(SDL_GamepadButton &button)
+    {
+        bool found = false;
+
+        for (size_t i = 0; i < events.size() && !found; ++i)
+        {
+            const SDL_Event &event = events[i];
+
+            if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN)
+            {
+                button = static_cast<SDL_GamepadButton>(event.gbutton.button);
+                found = true;
+            }
+        }
+
+        return found;
+    }
 }

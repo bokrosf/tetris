@@ -7,6 +7,7 @@
 #include <vector>
 #include <nlohmann/json.hpp>
 #include <configuration.h>
+#include <event.h>
 #include <input.h>
 #include <navigation.h>
 #include <serialization.h>
@@ -160,6 +161,43 @@ namespace
             {
                 *view.options[state.selected].toggle->checked = !*view.options[state.selected].toggle->checked;
             }
+            else if (view.options[state.selected].binding)
+            {
+                state.mode = input_mode::input_recording;
+                input::skip_tracking();
+                input::finish_all_actions();
+
+                return;
+            }
+        }
+    }
+
+    void handle_input_recording()
+    {
+        input::skip_tracking();
+        SDL_Keycode key;
+        SDL_GamepadButton button;
+        const std::string &action = view.options[state.selected].name.text;
+
+        if (event::read_first_key(key))
+        {
+            if (key != settings.controls["pause"].keyboard)
+            {
+                settings.controls[action].keyboard = key;
+                view.options[state.selected].binding->keyboard = SDL_GetKeyName(key);
+            }
+
+            state.mode = input_mode::navigation;
+        }
+        else if (event::read_first_button(button))
+        {
+            if (button != settings.controls["pause"].gamepad)
+            {
+                settings.controls[action].gamepad = button;
+                view.options[state.selected].binding->gamepad = SDL_GetGamepadStringForButton(button);
+            }
+
+            state.mode = input_mode::navigation;
         }
     }
 
@@ -171,6 +209,7 @@ namespace
                 handle_navigation_input();
                 break;
             case input_mode::input_recording:
+                handle_input_recording();
                 break;
             default:
                 break;
@@ -198,6 +237,12 @@ namespace
             }
         }
 
+        if (state.mode == input_mode::input_recording)
+        {
+            render::draw(view.input_recording_modal.background);
+            render::draw(view.input_recording_modal.text);
+        }
+        
         render::end_frame();
     }
 }

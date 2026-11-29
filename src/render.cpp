@@ -240,22 +240,21 @@ namespace render
         SDL_DestroyTexture(texture);
     }
 
-    void draw_quad(const SDL_FRect &area, const SDL_FColor &color)
+    void draw(const ui::colored_area &quad)
     {
-        SDL_FColor original_color;
-        SDL_GetRenderDrawColorFloat(renderer, &original_color.r, &original_color.g, &original_color.b, &original_color.a);
-        SDL_SetRenderDrawColorFloat(renderer, color.r, color.g, color.b, color.a);
+        SDL_FColor original_color = draw_color();
+        draw_color(quad.color);
         
         SDL_FRect scaled_area
         {
-            .x = scalar * area.x,
-            .y = scalar * area.y,
-            .w = scalar * area.w,
-            .h = scalar * area.h,
+            .x = scalar * quad.area.x,
+            .y = scalar * quad.area.y,
+            .w = scalar * quad.area.w,
+            .h = scalar * quad.area.h,
         };
 
         SDL_RenderFillRect(renderer, &scaled_area);
-        SDL_SetRenderDrawColorFloat(renderer, original_color.r, original_color.g, original_color.b, original_color.a);
+        draw_color(original_color);
     }
 
     void draw(const ui::checkbox checkbox)

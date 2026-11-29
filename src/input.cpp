@@ -13,7 +13,7 @@ namespace
         finished,
     };
 
-    bool tracking;
+    bool skipping;
     std::unordered_map<std::string, action_state> actions;
 }
 
@@ -21,7 +21,7 @@ namespace input
 {
     void init()
     {
-        tracking = true;
+        skipping = false;
         actions.clear();
 
         for (const auto &[name, _] : settings.controls)
@@ -32,8 +32,9 @@ namespace input
 
     void react_to_events()
     {
-        if (!tracking)
+        if (skipping)
         {
+            skipping = false;
             return;
         }
 
@@ -92,14 +93,9 @@ namespace input
     }
 
 
-    void suspend_tracking()
+    void skip_tracking()
     {
-        tracking = false;
-    }
-
-    void continue_tracking()
-    {
-        tracking = true;
+        skipping = true;
     }
 
     void finish_all_actions()

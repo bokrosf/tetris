@@ -230,7 +230,7 @@ namespace navigation
         if (request_count > 0)
         {
             event::clear();
-            input::suspend_tracking();
+            input::skip_tracking();
             input::finish_all_actions();
         }
 

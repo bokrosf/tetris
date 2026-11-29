@@ -16,6 +16,8 @@ namespace event
     bool key_up(SDL_Keycode key);
     bool button_down(SDL_GamepadButton button);
     bool button_up(SDL_GamepadButton button);
+    bool read_first_key(SDL_Keycode &keyboard);
+    bool read_first_button(SDL_GamepadButton &button);
 }
 
 #endif
