@@ -4,36 +4,55 @@
         "vsync": true,
         "crt_filter": {
             "enabled": true,
-            "spacing": 5,
+            "spacing": 5.0,
             "color": {
                 "r": 0.0,
-                "g": 0.2,
+                "g": 0.20000000298023224,
                 "b": 0.0,
-                "a": 0.2
+                "a": 0.20000000298023224
             }
         }
     },
     "controls": {
-        "drop": {
-            "keyboard": "Down",
-            "gamepad": "dpdown"
-        },
-        "strafe_left": {
-            "keyboard": "Left",
-            "gamepad": "dpleft"
-        },
-        "strafe_right": {
-            "keyboard": "Right",
-            "gamepad": "dpright"
+        "rotate_right": {
+            "keyboard": "S",
+            "gamepad": "b"
         },
         "rotate_left": {
             "keyboard": "A",
             "gamepad": "a"
         },
-        "rotate_right": {
-            "keyboard": "S",
+        "menu_down": {
+            "keyboard": "Down",
+            "gamepad": "dpdown"
+        },
+        "strafe_right": {
+            "keyboard": "Right",
+            "gamepad": "dpright"
+        },
+        "strafe_left": {
+            "keyboard": "Left",
+            "gamepad": "dpleft"
+        },
+        "menu_up": {
+            "keyboard": "Up",
+            "gamepad": "dpup"
+        },
+        "drop": {
+            "keyboard": "Down",
+            "gamepad": "dpdown"
+        },
+        "cancel": {
+            "keyboard": "Escape",
             "gamepad": "b"
+        },
+        "ok": {
+            "keyboard": "Return",
+            "gamepad": "a"
+        },
+        "pause": {
+            "keyboard": "Escape",
+            "gamepad": "start"
         }
     }
 }
-

@@ -271,17 +271,27 @@ void load_settings(const std::filesystem::path &path)
             .gamepad = SDL_GetGamepadButtonFromString(binding.gamepad.c_str()),
         };
     }
-
-    settings.controls["menu_down"] = {.keyboard = SDLK_DOWN, .gamepad = SDL_GAMEPAD_BUTTON_DPAD_DOWN};
-    settings.controls["menu_up"] = {.keyboard = SDLK_UP, .gamepad = SDL_GAMEPAD_BUTTON_DPAD_UP};
-    settings.controls["ok"] = {.keyboard = SDLK_RETURN, .gamepad = SDL_GAMEPAD_BUTTON_SOUTH};
-    settings.controls["cancel"] = {.keyboard = SDLK_ESCAPE, .gamepad = SDL_GAMEPAD_BUTTON_EAST};
-    settings.controls["pause"] = {.keyboard = SDLK_ESCAPE, .gamepad = SDL_GAMEPAD_BUTTON_START};
 }
 
 void save_settings()
 {
     render::apply_settings();
+    storage::settings_state stored
+    {
+        .graphics = settings.graphics,
+    };
+
+    for (const auto &[action, binding] : settings.controls)
+    {
+        stored.controls[action] =
+        {
+            .keyboard = SDL_GetKeyName(binding.keyboard),
+            .gamepad = SDL_GetGamepadStringForButton(binding.gamepad),
+        };
+    }
+
+    std::ofstream file(config.settings_path);
+    file << json(stored).dump(4);
 }
 
 void init_settings()
