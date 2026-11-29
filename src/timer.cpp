@@ -102,12 +102,12 @@ namespace timer
             return;
         }
 
-        contexts.erase(id);
-
         if (active && active->id == id)
         {
             active = &contexts[app_context_id];
         }
+
+        contexts.erase(id);
     }
 }
 
