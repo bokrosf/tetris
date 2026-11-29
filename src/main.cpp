@@ -36,6 +36,7 @@ namespace
         render::shutdown();
         timer::shutdown();
         event::shutdown();
+        SDL_Quit();
     }
 
     void run()
