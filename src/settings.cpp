@@ -164,8 +164,8 @@ namespace
             else if (view.options[state.selected].binding)
             {
                 state.mode = input_mode::input_recording;
-                input::skip_tracking();
                 input::finish_all_actions();
+                input::skip_tracking();
 
                 return;
             }
