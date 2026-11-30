@@ -107,21 +107,8 @@ namespace render
         {
             crt_filter_settings &settings = ::settings.graphics.crt_filter;
 
-            SDL_FColor original_color;
-            SDL_GetRenderDrawColorFloat(
-                renderer,
-                &original_color.r,
-                &original_color.g,
-                &original_color.b,
-                &original_color.a);
-
-            SDL_SetRenderDrawColorFloat(
-                renderer, 
-                settings.color.r,
-                settings.color.g,
-                settings.color.b,
-                settings.color.a);
-
+            SDL_FColor original_color = draw_color();
+            draw_color(settings.color);
             SDL_Rect viewport;
             SDL_GetRenderViewport(renderer, &viewport);
             int density = static_cast<int>(std::round(scalar * settings.spacing));
@@ -136,12 +123,7 @@ namespace render
                 SDL_RenderLine(renderer, 0, i, viewport.w, i);
             }
 
-            SDL_SetRenderDrawColorFloat(
-                renderer,
-                original_color.r,
-                original_color.g,
-                original_color.b,
-                original_color.a);
+            draw_color(original_color);
         }
 
         SDL_RenderPresent(renderer);
@@ -211,8 +193,7 @@ namespace render
             .h = symbol_height
         };
 
-        SDL_FColor color;
-        SDL_GetRenderDrawColorFloat(renderer, &color.r, &color.g, &color.b, &color.a);
+        SDL_FColor original_color = draw_color();
         SDL_SetRenderDrawColorFloat(renderer, 0, 0, 0, 0);
 
         for (auto symbol : label.text)
@@ -236,7 +217,7 @@ namespace render
             render_area.x += symbol_width;
         }
 
-        SDL_SetRenderDrawColorFloat(renderer, color.r, color.g, color.b, color.a);
+        draw_color(original_color);
         SDL_DestroyTexture(texture);
     }
 
