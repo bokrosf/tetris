@@ -300,28 +300,53 @@ namespace render
 
         SDL_FRect area
         {
-            .x = scalar * binding.area.x,
-            .y = scalar * binding.area.y,
-            .w = scalar * binding.area.w,
-            .h = scalar * binding.area.h,
+            .x = binding.area.x,
+            .y = binding.area.y,
+            .w = binding.area.w,
+            .h = binding.area.h,
         };
 
-        SDL_RenderFillRect(renderer, &area);
+        SDL_FRect scaled_area =
+        {
+            .x = scalar * area.x,
+            .y = scalar * area.y,
+            .w = scalar * area.w,
+            .h = scalar * area.h,
+        };
+
+        SDL_RenderFillRect(renderer, &scaled_area);
 
         draw_color(original);
-        float border = scalar * binding.area.h * 0.125F;
+        float border = binding.area.h * 0.125F;
         area.x += border;
         area.y += border;
-        area.w = (scalar * binding.area.w * 0.5F) - (1.5F * border);
+        area.w = (0.5F * binding.area.w) - (1.5F * border);
         area.h -= 2.0F * border;
-        SDL_RenderFillRect(renderer, &area);
+
+        scaled_area =
+        {
+            .x = scalar * area.x,
+            .y = scalar * area.y,
+            .w = scalar * area.w,
+            .h = scalar * area.h,
+        };
+
+        SDL_RenderFillRect(renderer, &scaled_area);
         ui::label label = binding.label_template;
         label.position = {.x = area.x + border, .y = area.y};
         label.text = binding.keyboard;
         draw(label);
 
         area.x += area.w + border;
-        SDL_RenderFillRect(renderer, &area);
+        scaled_area =
+        {
+            .x = scalar * area.x,
+            .y = scalar * area.y,
+            .w = scalar * area.w,
+            .h = scalar * area.h,
+        };
+
+        SDL_RenderFillRect(renderer, &scaled_area);
         label.position = {.x = area.x + border, .y = area.y};
         label.text = binding.gamepad;
         draw(label);
