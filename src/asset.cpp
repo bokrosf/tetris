@@ -3,6 +3,7 @@
 #include <fstream>
 #include <unordered_map>
 #include <nlohmann/json.hpp>
+#include <SDL3/SDL.h>
 #include <asset.h>
 #include <configuration.h>
 #include <font.h>
@@ -18,6 +19,7 @@ namespace
     id_type last_id;
     std::unordered_map<id_type, ui::font> fonts;
     std::unordered_map<id_type, SDL_Texture *> textures;
+    std::unordered_map<id_type, audio_buffer> audio_buffers;
 }
 
 namespace asset
@@ -89,6 +91,27 @@ namespace asset
         return last_id;
     }
 
+    id_type load_audio(const std::filesystem::path &path)
+    {
+        if (!std::filesystem::exists(path))
+        {
+            throw std::runtime_error(std::format("Sound asset not existing: {}", path.c_str()));
+        }
+
+        SDL_AudioSpec specification;
+        audio_buffer buffer;
+
+        if (!SDL_LoadWAV(path.c_str(), &specification, &buffer.bytes, &buffer.length))
+        {
+            throw std::runtime_error(std::format("Audio asset loading failed. Error: {}, path: {}", SDL_GetError(), path.c_str()));
+        }
+
+        ++last_id;
+        audio_buffers[last_id] = buffer;
+
+        return last_id;
+    }
+
     void unload_texture(id_type id)
     {
         if (textures.contains(id))
@@ -98,13 +121,29 @@ namespace asset
         }
     }
 
+    void unload_audio(id_type id)
+    {
+        if (audio_buffers.contains(id))
+        {
+            SDL_free(audio_buffers[id].bytes);
+            audio_buffers.erase(id);
+        }
+    }
+
     void unload_all()
     {
         fonts.clear();
 
-        for (auto [id, t] : textures)
+        while (!textures.empty())
         {
-            SDL_DestroyTexture(t);
+            auto it = textures.begin();
+            unload_texture(it->first);
+        }
+
+        while (!audio_buffers.empty())
+        {
+            auto it = audio_buffers.begin();
+            unload_audio(it->first);
         }
     }
 
@@ -116,5 +155,10 @@ namespace asset
     SDL_Texture &texture(id_type id)
     {
         return *textures.at(id);
+    }
+
+    audio_buffer &audio(id_type id)
+    {
+        return audio_buffers.at(id);
     }
 }

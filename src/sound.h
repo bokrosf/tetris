@@ -1,0 +1,13 @@
+#ifndef TETRIS_SOUND_H
+#define TETRIS_SOUND_H
+
+#include <asset.h>
+
+namespace sound
+{
+    void init();
+    void shutdown();
+    void play(asset::id_type id);
+}
+
+#endif

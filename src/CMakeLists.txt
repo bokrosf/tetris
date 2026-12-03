@@ -10,5 +10,6 @@ target_sources("${PROJECT_NAME}" PRIVATE
   render.cpp
   scores.cpp
   settings.cpp
+  sound.cpp
   timer.cpp
 )

@@ -2,6 +2,7 @@
 #include <exception>
 #include <SDL3/SDL_main.h>
 #include <asset.h>
+#include <sound.h>
 #include <configuration.h>
 #include <event.h>
 #include <input.h>
@@ -23,6 +24,7 @@ namespace
         timer::init();
         render::init();
         input::init();
+        sound::init();
         asset::init();
         navigation::init();
         navigation::push(navigation::scene::main_menu);
@@ -33,6 +35,7 @@ namespace
     {
         navigation::shutdown();
         asset::unload_all();
+        sound::shutdown();
         render::shutdown();
         timer::shutdown();
         event::shutdown();
