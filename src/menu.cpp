@@ -1,10 +1,12 @@
 #include <string>
+#include <asset.h>
 #include <input.h>
 #include <main.h>
 #include <menu.h>
 #include <navigation.h>
 #include <ui.h>
 #include <render.h>
+#include <sound.h>
 
 namespace
 {    
@@ -79,6 +81,7 @@ namespace
             ++context.selected;
             context.selected %= context.count;
             context.view.items.items[context.selected].color = context.view.selected_color;
+            sound::play(asset::global.menu_navigation);
         }
 
         if (input::active("menu_up"))
@@ -94,12 +97,14 @@ namespace
 
             context.selected %= context.count;
             context.view.items.items[context.selected].color = context.view.selected_color;
+            sound::play(asset::global.menu_navigation);
         }
 
         if (input::active("ok"))
         {
             context.input_enabled = false;
             context.menu[context.selected].ok();
+            sound::play(asset::global.ok);
         }
         else if (input::active("cancel"))
         {
@@ -108,6 +113,7 @@ namespace
             if (context.cancel)
             {
                 context.cancel();
+                sound::play(asset::global.cancel);
             }
         }
     }

@@ -6,13 +6,15 @@
 #include <unordered_map>
 #include <vector>
 #include <nlohmann/json.hpp>
+#include <asset.h>
 #include <configuration.h>
 #include <event.h>
 #include <input.h>
 #include <navigation.h>
+#include <render.h>
 #include <serialization.h>
 #include <settings.h>
-#include <render.h>
+#include <sound.h>
 #include <ui.h>
 
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(crt_filter_settings, enabled, spacing, color)
@@ -113,6 +115,7 @@ namespace
         {
             save_settings();
             navigation::pop();
+            sound::play(asset::global.cancel);
 
             return;
         }
@@ -137,6 +140,7 @@ namespace
             ++state.selected;
             state.selected %= view.options.size();
             update_color(view.options[state.selected], view.selected_color);
+            sound::play(asset::global.menu_navigation);
         }
 
         if (input::active("menu_up"))
@@ -151,6 +155,7 @@ namespace
             }
 
             update_color(view.options[state.selected], view.selected_color);
+            sound::play(asset::global.menu_navigation);
         }
 
         if (input::active("ok"))
@@ -160,12 +165,14 @@ namespace
             if (view.options[state.selected].toggle)
             {
                 *view.options[state.selected].toggle->checked = !*view.options[state.selected].toggle->checked;
+                sound::play(asset::global.ok);
             }
             else if (view.options[state.selected].binding)
             {
                 state.mode = input_mode::input_recording;
                 input::finish_all_actions();
                 input::skip_tracking();
+                sound::play(asset::global.ok);
 
                 return;
             }
