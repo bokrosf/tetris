@@ -107,6 +107,11 @@ namespace
     {
         asset::id_type drop;
         asset::id_type rotation;
+        asset::id_type strafe;
+        asset::id_type line_clearing;
+        asset::id_type lines_removed;
+        asset::id_type gameover_fill;
+        asset::id_type gameover_clear;
     };
 
     std::random_device generator;
@@ -303,6 +308,8 @@ namespace
                 .duration = config.gameplay.field_fill_animation_duration_ms,
             };
 
+            sound::play(sounds.gameover_fill);
+
             return;
         }
 
@@ -323,11 +330,13 @@ namespace
             && !collides(state.current.row, state.current.column - 1))
         {
             --state.current.column;
+            sound::play(sounds.strafe);
         }
         else if (direction == movement::right
             && !collides(state.current.row, state.current.column + 1))
         {
             ++state.current.column;
+            sound::play(sounds.strafe);
         }
         else if (direction == movement::down
             && !collides(state.current.row - 1, state.current.column))
@@ -460,6 +469,8 @@ namespace
                 state.grid.parts[row][column] = 0;
             }
         }
+
+        sound::play(sounds.lines_removed);
     }
 
     void end_commit()
@@ -517,6 +528,8 @@ namespace
                 .started_at = timer::now(),
                 .duration = config.gameplay.line_animation_duration_ms,
             };
+
+            sound::play(sounds.line_clearing);
         }
         else
         {
@@ -671,6 +684,11 @@ namespace
         sounds = {};
         sounds.drop = asset::load_audio("asset/sounds/test.wav");
         sounds.rotation = asset::load_audio("asset/sounds/test.wav");
+        sounds.strafe = asset::load_audio("asset/sounds/test.wav");
+        sounds.line_clearing = asset::load_audio("asset/sounds/test.wav");
+        sounds.lines_removed = asset::load_audio("asset/sounds/test.wav");
+        sounds.gameover_fill = asset::load_audio("asset/sounds/test.wav");
+        sounds.gameover_clear = asset::load_audio("asset/sounds/test.wav");
     }
 
     void init_view()
@@ -769,6 +787,8 @@ namespace
                 l.position.y += i * view.scores.spacing;
                 view.scores.items.push_back(l);
             }
+
+            sound::play(sounds.gameover_clear);
         }
     }
 
@@ -907,6 +927,11 @@ namespace game
         asset::unload_texture(view.piece.texture);
         asset::unload_audio(sounds.drop);
         asset::unload_audio(sounds.rotation);
+        asset::unload_audio(sounds.strafe);
+        asset::unload_audio(sounds.line_clearing);
+        asset::unload_audio(sounds.lines_removed);
+        asset::unload_audio(sounds.gameover_fill);
+        asset::unload_audio(sounds.gameover_clear);
         delete[] state.grid.parts[0];
         delete[] state.grid.parts;
     }
