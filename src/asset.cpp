@@ -9,8 +9,6 @@
 #include <font.h>
 #include <render.h>
 
-using json = nlohmann::ordered_json;
-
 namespace
 {
     using namespace asset;
@@ -24,14 +22,22 @@ namespace
 
 namespace asset
 {
+    sound_collection global;
+
     void init()
     {
         last_id = initial_id_value;
         load_font(config.font_path);
+
+        global.menu_navigation = load_audio("asset/sounds/test.wav");
+        global.ok = load_audio("asset/sounds/test.wav");
+        global.cancel = load_audio("asset/sounds/test.wav");
     }
 
     id_type load_font(const std::filesystem::path &path)
     {
+        using json = nlohmann::ordered_json;
+
         if (!std::filesystem::exists(path))
         {
             throw std::runtime_error(std::format("Font asset not existing: {}", path.c_str()));

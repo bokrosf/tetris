@@ -15,6 +15,15 @@ namespace asset
         Uint32 length;
     };
 
+    struct sound_collection
+    {
+        id_type menu_navigation;
+        id_type ok;
+        id_type cancel;
+    };
+
+    extern sound_collection global;
+
     void init();
     id_type load_font(const std::filesystem::path &path);
     id_type load_texture(const std::filesystem::path &path);
