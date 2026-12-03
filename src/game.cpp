@@ -11,6 +11,7 @@
 #include <navigation.h>
 #include <render.h>
 #include <scores.h>
+#include <sound.h>
 #include <timer.h>
 #include <ui.h>
 
@@ -102,11 +103,18 @@ namespace
         down,
     };
 
+    struct sound_lookup
+    {
+        asset::id_type drop;
+        asset::id_type rotation;
+    };
+
     std::random_device generator;
     game_state state;
     ui::game_layout view;
     animation active_animation;
     SDL_FColor complete_line_color;
+    sound_lookup sounds;
 
     const int piece_count = 7;
     const tetromino piece_templates[piece_count] =
@@ -514,6 +522,8 @@ namespace
         {
             end_commit();
         }
+
+        sound::play(sounds.drop);
     }
 
     void handle_input()
@@ -579,6 +589,7 @@ namespace
             else
             {
                 state.rotation_enabled = false;
+                sound::play(sounds.rotation);
             }
         }
 
@@ -593,6 +604,7 @@ namespace
             else
             {
                 state.rotation_enabled = false;
+                sound::play(sounds.rotation);
             }
         }
 
@@ -652,6 +664,13 @@ namespace
         }
 
         copy(piece_templates[random_piece()], state.next);
+    }
+
+    void init_sounds()
+    {
+        sounds = {};
+        sounds.drop = asset::load_audio("asset/sounds/test.wav");
+        sounds.rotation = asset::load_audio("asset/sounds/test.wav");
     }
 
     void init_view()
@@ -869,6 +888,7 @@ namespace game
     void init()
     {
         init_state();
+        init_sounds();
         init_view();
         spawn_piece();
     }
@@ -885,6 +905,8 @@ namespace game
     void shutdown()
     {
         asset::unload_texture(view.piece.texture);
+        asset::unload_audio(sounds.drop);
+        asset::unload_audio(sounds.rotation);
         delete[] state.grid.parts[0];
         delete[] state.grid.parts;
     }
