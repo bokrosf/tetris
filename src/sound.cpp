@@ -62,6 +62,7 @@ namespace sound
             return;
         }
 
+        SDL_ClearAudioStream(stream);
         asset::audio_buffer buffer = asset::audio(id);
         SDL_PutAudioStreamData(stream, buffer.bytes, buffer.length);
     }
