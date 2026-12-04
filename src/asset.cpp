@@ -29,9 +29,9 @@ namespace asset
         last_id = initial_id_value;
         load_font(config.font_path);
 
-        global.menu_navigation = load_audio("asset/sounds/test.wav");
-        global.ok = load_audio("asset/sounds/test.wav");
-        global.cancel = load_audio("asset/sounds/test.wav");
+        global.menu_navigation = load_audio("asset/sounds/menu_navigation.wav");
+        global.ok = load_audio("asset/sounds/ok.wav");
+        global.cancel = load_audio("asset/sounds/cancel.wav");
     }
 
     id_type load_font(const std::filesystem::path &path)

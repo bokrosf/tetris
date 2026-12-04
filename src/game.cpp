@@ -103,13 +103,12 @@ namespace
         down,
     };
 
-    struct sound_lookup
+    struct sound_collection
     {
-        asset::id_type drop;
+        asset::id_type commit;
         asset::id_type rotation;
         asset::id_type strafe;
         asset::id_type line_clearing;
-        asset::id_type lines_removed;
         asset::id_type gameover_fill;
         asset::id_type gameover_clear;
     };
@@ -119,7 +118,7 @@ namespace
     ui::game_layout view;
     animation active_animation;
     SDL_FColor complete_line_color;
-    sound_lookup sounds;
+    sound_collection sounds;
 
     const int piece_count = 7;
     const tetromino piece_templates[piece_count] =
@@ -470,7 +469,7 @@ namespace
             }
         }
 
-        sound::play(sounds.lines_removed);
+        sound::play(sounds.commit);
     }
 
     void end_commit()
@@ -519,6 +518,7 @@ namespace
 
         detect_complete_lines();
         state.score += state.drop.rows;
+        sound::play(sounds.commit);
 
         if (state.completion.count > 0)
         {
@@ -535,8 +535,6 @@ namespace
         {
             end_commit();
         }
-
-        sound::play(sounds.drop);
     }
 
     void handle_input()
@@ -682,13 +680,12 @@ namespace
     void init_sounds()
     {
         sounds = {};
-        sounds.drop = asset::load_audio("asset/sounds/test.wav");
-        sounds.rotation = asset::load_audio("asset/sounds/test.wav");
-        sounds.strafe = asset::load_audio("asset/sounds/test.wav");
+        sounds.commit = asset::load_audio("asset/sounds/commit.wav");
+        sounds.rotation = asset::load_audio("asset/sounds/rotation.wav");
+        sounds.strafe = asset::load_audio("asset/sounds/strafe.wav");
         sounds.line_clearing = asset::load_audio("asset/sounds/test.wav");
-        sounds.lines_removed = asset::load_audio("asset/sounds/test.wav");
-        sounds.gameover_fill = asset::load_audio("asset/sounds/test.wav");
-        sounds.gameover_clear = asset::load_audio("asset/sounds/test.wav");
+        sounds.gameover_fill = asset::load_audio("asset/sounds/gameover_fill.wav");
+        sounds.gameover_clear = asset::load_audio("asset/sounds/gameover_clear.wav");
     }
 
     void init_view()
@@ -925,11 +922,10 @@ namespace game
     void shutdown()
     {
         asset::unload_texture(view.piece.texture);
-        asset::unload_audio(sounds.drop);
+        asset::unload_audio(sounds.commit);
         asset::unload_audio(sounds.rotation);
         asset::unload_audio(sounds.strafe);
         asset::unload_audio(sounds.line_clearing);
-        asset::unload_audio(sounds.lines_removed);
         asset::unload_audio(sounds.gameover_fill);
         asset::unload_audio(sounds.gameover_clear);
         delete[] state.grid.parts[0];
