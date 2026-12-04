@@ -1,11 +1,13 @@
 #include <filesystem>
 #include <fstream>
 #include <nlohmann/json.hpp>
+#include <asset.h>
 #include <configuration.h>
 #include <input.h>
 #include <navigation.h>
 #include <render.h>
 #include <scores.h>
+#include <sound.h>
 #include <ui.h>
 
 using json = nlohmann::ordered_json;
@@ -36,6 +38,9 @@ namespace scores
         if (input::active("cancel"))
         {
             navigation::pop();
+            sound::play(asset::global.cancel);
+
+            return;
         }
 
         render::begin_frame();
