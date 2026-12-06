@@ -234,6 +234,22 @@ namespace
         }
     }
 
+    void copy_to_grid(const moving_piece &x)
+    {
+        for (int row = 0; row < x.piece.height; ++row)
+        {
+            for (int column = 0; column < x.piece.width; ++column)
+            {
+                if (x.piece.parts[row][column])
+                {
+                    int grid_row = std::clamp(row + x.row, 1, state.grid.height - 1);
+                    int grid_column = column + x.column;
+                    state.grid.parts[grid_row][grid_column] = x.piece.parts[row][column];
+                }
+            }
+        }
+    }
+
     void clear_parts(char *parts, int width, int height)
     {
         for (int row = 0; row < height; ++row)
@@ -300,6 +316,7 @@ namespace
 
         if (collides())
         {
+            copy_to_grid(state.current);
             state.phase = simulation_phase::gameover_fill;
             active_animation =
             {
@@ -503,19 +520,7 @@ namespace
 
     void commit()
     {
-        for (int row = 0; row < state.current.piece.height; ++row)
-        {
-            for (int column = 0; column < state.current.piece.width; ++column)
-            {
-                if (state.current.piece.parts[row][column])
-                {
-                    int grid_row = state.current.row + row;
-                    int grid_column = state.current.column + column;
-                    state.grid.parts[grid_row][grid_column] = state.current.piece.parts[row][column];
-                }
-            }
-        }
-
+        copy_to_grid(state.current);
         detect_complete_lines();
         state.score += state.drop.rows;
         sound::play(sounds.commit);
