@@ -119,6 +119,7 @@ namespace ui
     {
         label title;
         label graphics;
+        label sound;
         label controls;
         label label_template;
         checkbox checkbox_template;
@@ -227,6 +228,7 @@ namespace ui
         settings_layout, \
         title, \
         graphics, \
+        sound, \
         controls, \
         label_template, \
         checkbox_template, \

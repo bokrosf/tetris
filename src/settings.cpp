@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <sstream>
 #include <string>
-#include <unordered_map>
+#include <map>
 #include <vector>
 #include <nlohmann/json.hpp>
 #include <asset.h>
@@ -31,11 +31,12 @@ namespace storage
     struct settings_state
     {
         graphics_settings graphics;
-        std::unordered_map<std::string, key_binding> controls;
+        bool muted;
+        std::map<std::string, key_binding> controls;
     };
 
     NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(key_binding, keyboard, gamepad)
-    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(settings_state, graphics, controls)
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(settings_state, graphics, muted, controls)
 }
 
 namespace
@@ -228,6 +229,7 @@ namespace
         render::begin_frame();
         render::draw(view.title);
         render::draw(view.graphics);
+        render::draw(view.sound);
         render::draw(view.controls);
 
         for (const auto &item : view.options)
@@ -269,6 +271,7 @@ void load_settings(const std::filesystem::path &path)
     json json_data = json::parse(input);
     storage::settings_state stored = json_data.get<storage::settings_state>();
     settings.graphics = stored.graphics;
+    settings.muted = stored.muted;
     
     for (const auto &[action, binding] : stored.controls)
     {
@@ -283,9 +286,12 @@ void load_settings(const std::filesystem::path &path)
 void save_settings()
 {
     render::apply_settings();
+    sound::apply_settings();
+
     storage::settings_state stored
     {
         .graphics = settings.graphics,
+        .muted = settings.muted,
     };
 
     for (const auto &[action, binding] : settings.controls)
@@ -323,6 +329,15 @@ void init_settings()
         view.options[i].toggle->position.y = view.graphics.position.y + (i + 1) * view.spacing;
     }
 
+    view.options.push_back(create_checkbox_option("MUTE", &settings.muted));
+
+    for (size_t i = section_count; i < view.options.size(); ++i)
+    {
+        view.options[i].name.position.y = view.sound.position.y + (i - 2) * view.spacing;
+        view.options[i].toggle->position.y = view.sound.position.y + (i - 2) * view.spacing;
+    }
+
+    section_count = view.options.size();
     view.options.push_back(create_binding_option("drop"));
     view.options.push_back(create_binding_option("strafe_left"));
     view.options.push_back(create_binding_option("strafe_right"));
@@ -331,8 +346,8 @@ void init_settings()
 
     for (size_t i = section_count; i < view.options.size(); ++i)
     {
-        view.options[i].name.position.y = view.controls.position.y + (i - 2) * view.spacing;
-        view.options[i].binding->area.y = view.controls.position.y + (i - 2) * view.spacing;
+        view.options[i].name.position.y = view.controls.position.y + (i - 3) * view.spacing;
+        view.options[i].binding->area.y = view.controls.position.y + (i - 3) * view.spacing;
     }
 
     update_color(view.options[state.selected], view.selected_color);

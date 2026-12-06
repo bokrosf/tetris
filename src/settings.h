@@ -29,6 +29,7 @@ struct key_binding
 struct settings_state
 {
     graphics_settings graphics;
+    bool muted;
     std::unordered_map<std::string, key_binding> controls;
 };
 

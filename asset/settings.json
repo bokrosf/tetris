@@ -13,38 +13,23 @@
             }
         }
     },
+    "muted": false,
     "controls": {
-        "rotate_right": {
-            "keyboard": "S",
+        "cancel": {
+            "keyboard": "Escape",
             "gamepad": "b"
-        },
-        "rotate_left": {
-            "keyboard": "A",
-            "gamepad": "a"
-        },
-        "menu_down": {
-            "keyboard": "Down",
-            "gamepad": "dpdown"
-        },
-        "strafe_right": {
-            "keyboard": "Right",
-            "gamepad": "dpright"
-        },
-        "strafe_left": {
-            "keyboard": "Left",
-            "gamepad": "dpleft"
-        },
-        "menu_up": {
-            "keyboard": "Up",
-            "gamepad": "dpup"
         },
         "drop": {
             "keyboard": "Down",
             "gamepad": "dpdown"
         },
-        "cancel": {
-            "keyboard": "Escape",
-            "gamepad": "b"
+        "menu_down": {
+            "keyboard": "Down",
+            "gamepad": "dpdown"
+        },
+        "menu_up": {
+            "keyboard": "Up",
+            "gamepad": "dpup"
         },
         "ok": {
             "keyboard": "Return",
@@ -53,6 +38,22 @@
         "pause": {
             "keyboard": "Escape",
             "gamepad": "start"
+        },
+        "rotate_left": {
+            "keyboard": "A",
+            "gamepad": "a"
+        },
+        "rotate_right": {
+            "keyboard": "S",
+            "gamepad": "b"
+        },
+        "strafe_left": {
+            "keyboard": "Left",
+            "gamepad": "dpleft"
+        },
+        "strafe_right": {
+            "keyboard": "Right",
+            "gamepad": "dpright"
         }
     }
 }

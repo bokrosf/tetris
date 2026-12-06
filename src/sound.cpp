@@ -1,5 +1,6 @@
 #include <SDL3/SDL.h>
 #include <asset.h>
+#include <settings.h>
 #include <sound.h>
 
 namespace
@@ -54,6 +55,7 @@ namespace sound
 
         SDL_BindAudioStreams(device, channels, channel_count);
         SDL_ResumeAudioDevice(device);
+        apply_settings();
     }
 
     void shutdown()
@@ -84,5 +86,10 @@ namespace sound
         SDL_ClearAudioStream(channels[channel]);
         asset::audio_buffer buffer = asset::audio(id);
         SDL_PutAudioStreamData(channels[channel], buffer.bytes, buffer.length);
+    }
+
+    void apply_settings()
+    {
+        SDL_SetAudioDeviceGain(device, !settings.muted);
     }
 }
