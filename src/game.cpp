@@ -109,6 +109,7 @@ namespace
         asset::id_type rotation;
         asset::id_type strafe;
         asset::id_type line_clearing;
+        asset::id_type level_up;
         asset::id_type gameover_fill;
         asset::id_type gameover_clear;
     };
@@ -499,8 +500,6 @@ namespace
         }
 
         state.lines += line_count;
-        state.level = state.lines / config.gameplay.level_line_requirement;
-
         state.completion =
         {
             .count = 0,
@@ -515,6 +514,14 @@ namespace
         };
 
         clear_complete_lines();
+        int new_level = state.lines / config.gameplay.level_line_requirement;
+
+        if (new_level > state.level)
+        {
+            sound::play(sounds.level_up, 1);
+        }
+
+        state.level = new_level;
         spawn_piece();
     }
 
@@ -689,6 +696,7 @@ namespace
         sounds.rotation = asset::load_audio("asset/sounds/rotation.wav");
         sounds.strafe = asset::load_audio("asset/sounds/strafe.wav");
         sounds.line_clearing = asset::load_audio("asset/sounds/line_clearing.wav");
+        sounds.level_up = asset::load_audio("asset/sounds/level_up.wav");
         sounds.gameover_fill = asset::load_audio("asset/sounds/gameover_fill.wav");
         sounds.gameover_clear = asset::load_audio("asset/sounds/gameover_clear.wav");
     }
@@ -931,6 +939,7 @@ namespace game
         asset::unload_audio(sounds.rotation);
         asset::unload_audio(sounds.strafe);
         asset::unload_audio(sounds.line_clearing);
+        asset::unload_audio(sounds.level_up);
         asset::unload_audio(sounds.gameover_fill);
         asset::unload_audio(sounds.gameover_clear);
         delete[] state.grid.parts[0];
