@@ -58,11 +58,6 @@ namespace
                 render::adapt_to_window();
             }
 
-            if (event::key_down(SDLK_F1))
-            {
-                render::toggle_fullscreen();
-            }
-
             timer::switch_context(navigation::top().id);
             input::react_to_events();
             navigation::top().run();

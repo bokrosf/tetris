@@ -63,48 +63,6 @@ namespace event
         return events;
     }
 
-    bool key_down(SDL_Keycode key)
-    {
-        auto predicate = [key](const SDL_Event &e)
-        {
-            return e.type == SDL_EVENT_KEY_DOWN && e.key.key == key;
-        };
-
-        return std::any_of(events.begin(), events.end(), predicate);
-    }
-
-    bool key_up(SDL_Keycode key)
-    {
-        auto predicate = [key](const SDL_Event &e)
-        {
-            return e.type == SDL_EVENT_KEY_UP && e.key.key == key;
-        };
-
-        return std::any_of(events.begin(), events.end(), predicate);
-    }
-
-    bool button_down(SDL_GamepadButton button)
-    {
-        auto predicate = [button](const SDL_Event &e)
-        {
-            return e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN
-                && e.gbutton.button == button;
-        };
-
-        return std::any_of(events.begin(), events.end(), predicate);
-    }
-
-    bool button_up(SDL_GamepadButton button)
-    {
-        auto predicate = [button](const SDL_Event &e)
-        {
-            return e.type == SDL_EVENT_GAMEPAD_BUTTON_UP
-                && e.gbutton.button == button;
-        };
-
-        return std::any_of(events.begin(), events.end(), predicate);
-    }
-
     bool read_first_key(SDL_Keycode &keyboard)
     {
         bool found = false;
