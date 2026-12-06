@@ -688,7 +688,7 @@ namespace
         sounds.commit = asset::load_audio("asset/sounds/commit.wav");
         sounds.rotation = asset::load_audio("asset/sounds/rotation.wav");
         sounds.strafe = asset::load_audio("asset/sounds/strafe.wav");
-        sounds.line_clearing = asset::load_audio("asset/sounds/test.wav");
+        sounds.line_clearing = asset::load_audio("asset/sounds/line_clearing.wav");
         sounds.gameover_fill = asset::load_audio("asset/sounds/gameover_fill.wav");
         sounds.gameover_clear = asset::load_audio("asset/sounds/gameover_clear.wav");
     }
