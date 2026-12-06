@@ -5,7 +5,9 @@
 namespace
 {
     SDL_AudioDeviceID device;
-    SDL_AudioStream *stream;
+    const size_t channel_count = 2;
+    const size_t default_channel_id = 0;
+    SDL_AudioStream *channels[channel_count];
 }
 
 namespace sound
@@ -13,7 +15,11 @@ namespace sound
     void init()
     {
         device = 0;
-        stream = nullptr;
+
+        for (size_t i = 0; i < channel_count; ++i)
+        {
+            channels[i] = nullptr;
+        }
 
         if (!SDL_Init(SDL_INIT_AUDIO))
         {
@@ -27,43 +33,56 @@ namespace sound
             return;
         }
 
-        stream = SDL_CreateAudioStream(nullptr, nullptr);
-
-        if (!stream)
+        for (size_t i = 0; i < channel_count; ++i)
         {
-            SDL_CloseAudioDevice(device);
-            device = 0;
-            SDL_QuitSubSystem(SDL_INIT_AUDIO);
+            channels[i] = SDL_CreateAudioStream(nullptr, nullptr);
 
-            return;
+            if (!channels[i])
+            {
+                for (size_t j = 0; j < i; ++j)
+                {
+                    SDL_DestroyAudioStream(channels[j]);
+                }
+
+                SDL_CloseAudioDevice(device);
+                device = 0;
+                SDL_QuitSubSystem(SDL_INIT_AUDIO);
+
+                return;
+            }
         }
 
-        SDL_BindAudioStream(device, stream);
+        SDL_BindAudioStreams(device, channels, channel_count);
         SDL_ResumeAudioDevice(device);
     }
 
     void shutdown()
     {
-        if (!stream)
+        SDL_UnbindAudioStreams(channels, channel_count);
+
+        for (size_t i = 0; i < channel_count; ++i)
         {
-            return;
+            SDL_DestroyAudioStream(channels[i]);
         }
 
-        SDL_UnbindAudioStream(stream);
-        SDL_DestroyAudioStream(stream);
         SDL_CloseAudioDevice(device);
         SDL_QuitSubSystem(SDL_INIT_AUDIO);
     }
 
     void play(asset::id_type id)
     {
-        if (!stream)
+        play(id, default_channel_id);
+    }
+
+    void play(asset::id_type id, unsigned int channel)
+    {
+        if (channel >= channel_count)
         {
             return;
         }
 
-        SDL_ClearAudioStream(stream);
+        SDL_ClearAudioStream(channels[channel]);
         asset::audio_buffer buffer = asset::audio(id);
-        SDL_PutAudioStreamData(stream, buffer.bytes, buffer.length);
+        SDL_PutAudioStreamData(channels[channel], buffer.bytes, buffer.length);
     }
 }

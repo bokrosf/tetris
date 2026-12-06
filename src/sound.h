@@ -8,6 +8,7 @@ namespace sound
     void init();
     void shutdown();
     void play(asset::id_type id);
+    void play(asset::id_type id, unsigned int channel);
 }
 
 #endif
