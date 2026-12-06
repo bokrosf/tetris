@@ -42,22 +42,25 @@ namespace
         SDL_Quit();
     }
 
+    void handle_events()
+    {
+        if (event::occured(SDL_EVENT_QUIT))
+        {
+            exit_app();
+        }
+
+        if (event::occured(SDL_EVENT_WINDOW_RESIZED))
+        {
+            render::adapt_to_window();
+        }
+    }
+
     void run()
     {
         while (running)
         {
             event::read_all();
-
-            if (event::occured(SDL_EVENT_QUIT))
-            {
-                return;
-            }
-
-            if (event::occured(SDL_EVENT_WINDOW_RESIZED))
-            {
-                render::adapt_to_window();
-            }
-
+            handle_events();
             timer::switch_context(navigation::top().id);
             input::react_to_events();
             navigation::top().run();
