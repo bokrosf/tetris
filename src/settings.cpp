@@ -321,33 +321,33 @@ void init_settings()
     view.options.push_back(create_checkbox_option("FULLSCREEN", &settings.graphics.fullscreen));
     view.options.push_back(create_checkbox_option("VSYNC", &settings.graphics.vsync));
     view.options.push_back(create_checkbox_option("CRT FILTER", &settings.graphics.crt_filter.enabled));
-    size_t section_count = view.options.size();
+    size_t section_size = view.options.size();
 
     for (size_t i = 0; i < view.options.size(); ++i)
     {
-        view.options[i].name.position.y = view.graphics.position.y + (i + 1) * view.spacing;
-        view.options[i].toggle->position.y = view.graphics.position.y + (i + 1) * view.spacing;
+        view.options[i].name.position.y = view.graphics.position.y + ((i + 1) * view.spacing);
+        view.options[i].toggle->position.y = view.graphics.position.y + ((i + 1) * view.spacing);
     }
 
     view.options.push_back(create_checkbox_option("MUTE", &settings.muted));
 
-    for (size_t i = section_count; i < view.options.size(); ++i)
+    for (size_t i = 0; section_size + i < view.options.size(); ++i)
     {
-        view.options[i].name.position.y = view.sound.position.y + (i - 2) * view.spacing;
-        view.options[i].toggle->position.y = view.sound.position.y + (i - 2) * view.spacing;
+        view.options[section_size + i].name.position.y = view.sound.position.y + ((i + 1) * view.spacing);
+        view.options[section_size + i].toggle->position.y = view.sound.position.y + ((i + 1) * view.spacing);
     }
 
-    section_count = view.options.size();
+    section_size = view.options.size();
     view.options.push_back(create_binding_option("drop"));
     view.options.push_back(create_binding_option("strafe_left"));
     view.options.push_back(create_binding_option("strafe_right"));
     view.options.push_back(create_binding_option("rotate_left"));
     view.options.push_back(create_binding_option("rotate_right"));
 
-    for (size_t i = section_count; i < view.options.size(); ++i)
+    for (size_t i = 0; section_size + i < view.options.size(); ++i)
     {
-        view.options[i].name.position.y = view.controls.position.y + (i - 3) * view.spacing;
-        view.options[i].binding->area.y = view.controls.position.y + (i - 3) * view.spacing;
+        view.options[section_size + i].name.position.y = view.controls.position.y + ((i + 1) * view.spacing);
+        view.options[section_size + i].binding->area.y = view.controls.position.y + ((i + 1) * view.spacing);
     }
 
     update_color(view.options[state.selected], view.selected_color);
