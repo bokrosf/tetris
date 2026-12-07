@@ -15,11 +15,6 @@ namespace
     float scalar = 1.0F;
     bool fullscreen = true;
 
-    float scaled_font_height(float height)
-    {
-        return scalar * config.ui.font_height * height;
-    }
-
     SDL_FColor draw_color()
     {
         SDL_FColor color;
@@ -175,7 +170,7 @@ namespace render
         }
 
         ui::font &font = asset::font(label.font);
-        const float symbol_height = scaled_font_height(label.font_size);
+        const float symbol_height = scalar * config.ui.font_height * label.font_size;
         const float symbol_width = symbol_height * font.width;
 
         SDL_Texture *texture = SDL_CreateTexture(
