@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <exception>
 #include <format>
 #include <fstream>
@@ -18,6 +19,38 @@ namespace
     std::unordered_map<id_type, ui::font> fonts;
     std::unordered_map<id_type, SDL_Texture *> textures;
     std::unordered_map<id_type, audio_buffer> audio_buffers;
+
+    audio_buffer load_wav(std::ifstream &input)
+    {
+        struct wav_header
+        {
+            std::uint32_t file_type_block_id;
+            std::uint32_t file_size;
+            std::uint32_t file_format_id;
+            std::uint32_t format_block_id;
+            std::uint32_t block_size;
+            std::uint16_t audio_format;
+            std::uint16_t channels;
+            std::uint32_t frequency;
+            std::uint32_t bytes_per_second;
+            std::uint16_t bytes_per_block;
+            std::uint16_t bits_per_sample;
+            std::uint32_t data_block_id;
+            std::uint32_t sample_data_size;
+        } header;
+
+        input.read(reinterpret_cast<char *>(&header), sizeof(header));
+
+        audio_buffer buffer
+        {
+            .bytes = new Uint8[header.sample_data_size],
+            .length = header.sample_data_size,
+        };
+
+        input.read(reinterpret_cast<char *>(buffer.bytes), buffer.length);
+
+        return buffer;
+    }
 }
 
 namespace asset
@@ -104,14 +137,8 @@ namespace asset
             throw std::runtime_error(std::format("Sound asset not existing: {}", path.c_str()));
         }
 
-        SDL_AudioSpec specification;
-        audio_buffer buffer;
-
-        if (!SDL_LoadWAV(path.c_str(), &specification, &buffer.bytes, &buffer.length))
-        {
-            throw std::runtime_error(std::format("Audio asset loading failed. Error: {}, path: {}", SDL_GetError(), path.c_str()));
-        }
-
+        std::ifstream input(path);
+        audio_buffer buffer = load_wav(input);
         ++last_id;
         audio_buffers[last_id] = buffer;
 
@@ -131,7 +158,7 @@ namespace asset
     {
         if (audio_buffers.contains(id))
         {
-            SDL_free(audio_buffers[id].bytes);
+            delete[] audio_buffers[id].bytes;
             audio_buffers.erase(id);
         }
     }
