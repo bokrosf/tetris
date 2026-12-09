@@ -13,6 +13,7 @@ The project uses [CMake](https://cmake.org/) to generate the build system.
 Build system generation uses CMake.
 
 ```
+cd tetris
 cmake -DCMAKE_BUILD_TYPE=Release -B build/release -S .
 ```
 
