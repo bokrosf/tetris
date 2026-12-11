@@ -1,3 +1,4 @@
+#include <filesystem>
 #include <format>
 #include <fstream>
 #include <stdexcept>
@@ -260,7 +261,7 @@ settings_state settings;
 
 using json = nlohmann::ordered_json;
 
-void load_settings(const std::filesystem::path &path)
+void load_settings(const std::string &path)
 {
     if (!std::filesystem::exists(path))
     {

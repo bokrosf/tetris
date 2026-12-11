@@ -1,6 +1,7 @@
 #ifndef TETRIS_UI_H
 #define TETRIS_UI_H
 
+#include <filesystem>
 #include <fstream>
 #include <string>
 #include <vector>
@@ -131,10 +132,10 @@ namespace ui
     };
 
     template<typename T>
-    T load_view(const std::filesystem::path &relative_path)
+    T load_view(const std::string &relative_path)
     {
         using json = nlohmann::ordered_json;
-        auto path = config.views_path / relative_path;
+        auto path = std::filesystem::path(config.views_path) / relative_path;
 
         if (!std::filesystem::exists(path))
         {

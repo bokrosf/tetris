@@ -1,5 +1,6 @@
 #include <cstdint>
 #include <exception>
+#include <filesystem>
 #include <format>
 #include <fstream>
 #include <unordered_map>
@@ -67,7 +68,7 @@ namespace asset
         global.cancel = load_audio("asset/sounds/cancel.wav");
     }
 
-    id_type load_font(const std::filesystem::path &path)
+    id_type load_font(const std::string &path)
     {
         using json = nlohmann::ordered_json;
 
@@ -102,7 +103,7 @@ namespace asset
         return last_id;
     }
 
-    id_type load_texture(const std::filesystem::path &path)
+    id_type load_texture(const std::string &path)
     {
         if (!std::filesystem::exists(path))
         {
@@ -130,7 +131,7 @@ namespace asset
         return last_id;
     }
 
-    id_type load_audio(const std::filesystem::path &path)
+    id_type load_audio(const std::string &path)
     {
         if (!std::filesystem::exists(path))
         {

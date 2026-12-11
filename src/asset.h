@@ -1,7 +1,7 @@
 #ifndef TETRIS_ASSET_H
 #define TETRIS_ASSET_H
 
-#include <filesystem>
+#include <string>
 #include <SDL3/SDL.h>
 #include <font.h>
 
@@ -25,9 +25,9 @@ namespace asset
     extern sound_collection global;
 
     void init();
-    id_type load_font(const std::filesystem::path &path);
-    id_type load_texture(const std::filesystem::path &path);
-    id_type load_audio(const std::filesystem::path &path);
+    id_type load_font(const std::string &path);
+    id_type load_texture(const std::string &path);
+    id_type load_audio(const std::string &path);
     void unload_all();
     void unload_texture(id_type id);
     void unload_audio(id_type id);

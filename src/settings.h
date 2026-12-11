@@ -1,7 +1,6 @@
 #ifndef TETRIS_SETTINGS_H
 #define TETRIS_SETTINGS_H
 
-#include <filesystem>
 #include <string>
 #include <unordered_map>
 #include <SDL3/SDL.h>
@@ -35,7 +34,7 @@ struct settings_state
 
 extern settings_state settings;
 
-void load_settings(const std::filesystem::path &path);
+void load_settings(const std::string &path);
 void save_settings();
 
 void init_settings();

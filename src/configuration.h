@@ -2,7 +2,6 @@
 #define TETRIS_CONFIGURATION_H
 
 #include <array>
-#include <filesystem>
 #include <string>
 #include <nlohmann/json.hpp>
 
@@ -33,11 +32,11 @@ struct ui_configuration
 
 struct configuration
 {
-    std::filesystem::path font_path;
-    std::filesystem::path piece_types_texture_path;
-    std::filesystem::path settings_path;
-    std::filesystem::path views_path;
-    std::filesystem::path scores_path;
+    std::string font_path;
+    std::string piece_types_texture_path;
+    std::string settings_path;
+    std::string views_path;
+    std::string scores_path;
     game_configuration gameplay;
     ui_configuration ui;
 };
@@ -76,6 +75,6 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE( \
 
 extern configuration config;
 
-void load_configuration(const std::filesystem::path &path);
+void load_configuration(const std::string &path);
 
 #endif

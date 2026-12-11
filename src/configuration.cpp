@@ -1,4 +1,5 @@
 #include <exception>
+#include <filesystem>
 #include <format>
 #include <fstream>
 #include <sstream>
@@ -13,7 +14,7 @@ namespace
     void validate(const configuration &c);
 }
 
-void load_configuration(const std::filesystem::path &path)
+void load_configuration(const std::string &path)
 {
     using json = nlohmann::ordered_json;
 
