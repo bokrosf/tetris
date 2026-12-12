@@ -9,6 +9,13 @@ namespace
     const size_t channel_count = 2;
     const size_t default_channel_id = 0;
     SDL_AudioStream *channels[channel_count];
+
+    const SDL_AudioSpec audio_format =
+    {
+        .format = SDL_AUDIO_S16LE,
+        .channels = 2,
+        .freq = 41000,
+    };
 }
 
 namespace sound
@@ -27,7 +34,7 @@ namespace sound
             return;
         }
 
-        device = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
+        device = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &audio_format);
 
         if (!device)
         {
@@ -36,7 +43,7 @@ namespace sound
 
         for (size_t i = 0; i < channel_count; ++i)
         {
-            channels[i] = SDL_CreateAudioStream(nullptr, nullptr);
+            channels[i] = SDL_CreateAudioStream(nullptr, &audio_format);
 
             if (!channels[i])
             {
