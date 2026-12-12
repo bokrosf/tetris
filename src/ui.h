@@ -135,7 +135,7 @@ namespace ui
     T load_view(const std::string &relative_path)
     {
         using json = nlohmann::ordered_json;
-        auto path = std::filesystem::path(config.views_path) / relative_path;
+        auto path = (std::filesystem::path(config.views_path) / relative_path).string();
 
         if (!std::filesystem::exists(path))
         {
